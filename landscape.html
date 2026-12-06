@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Kobo Dashboard V0.3 — 橫式</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; color: #000; background: #fff; }
+body { font-family: Arial, "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; }
+#frame {
+  position: fixed;
+  top: 0;
+  left: 100%;
+  width: 100vh;
+  height: 100vw;
+  -webkit-transform-origin: top left;
+  transform-origin: top left;
+  -webkit-transform: rotate(90deg);
+  transform: rotate(90deg);
+}
+#panel { width: 100%; height: 100%; padding: 12px 3%; text-align: center; }
+.columns, .stack { display: table; table-layout: fixed; width: 100%; height: 100%; }
+.clock, .details, .cell { display: table-cell; vertical-align: middle; }
+.clock { width: 54%; padding-right: 1%; }
+.details { width: 46%; border-left: 1px solid #000; padding-left: 3%; }
+.calendar, .thought { display: table-row; }
+.calendar { height: 43%; }
+.calendar .cell { padding: 4px 0 6px; }
+.thought .cell { border-top: 1px solid #000; padding: 6px 0 3px; }
+#clock {
+  font-size: 82px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .012em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#weekday { font-size: 31px; font-weight: 700; line-height: 1.15; }
+#date { margin-top: 5px; font-size: 18px; line-height: 1.25; }
+.thought h1 { margin: 0 0 5px; font-size: 14px; line-height: 1.2; letter-spacing: .12em; }
+#thought { max-width: 18em; margin: 0 auto; font-size: 21px; line-height: 1.48; overflow-wrap: break-word; }
+</style>
+</head>
+<body>
+<div id="frame">
+<main id="panel">
+  <div class="columns">
+    <section class="clock" aria-label="臺灣時間"><div id="clock">--:--</div></section>
+    <div class="details">
+      <div class="stack">
+        <section class="calendar" aria-label="星期及日期">
+          <div class="cell"><div id="weekday"></div><div id="date"></div></div>
+        </section>
+        <section class="thought">
+          <div class="cell"><h1 id="thought-title">每日一思</h1><p id="thought">留一點空白，讓心裡的事情慢慢有了次序。</p></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var minute = 60000;
+  var day = 1440 * minute;
+  var utcOffset = 8 * 60 * minute;
+  var weekdayNames = '日一二三四五六';
+  var quotes = [
+    '留一點空白，讓心裡的事情慢慢有了次序。',
+    '有些書重讀時變了樣，變的也許是坐在書前的人。',
+    '走一條熟悉的路，看看今天第一個讓你停下腳步的是什麼。',
+    '有些問題值得先帶著走。沿途看見的事，也會改變問題本身。',
+    '把書闔上以後，留意哪一句還在心裡。',
+    '想知道自己在乎什麼，可以回想昨天有哪一刻，你捨不得讓它太快過去。',
+    '替一件喜歡的小事留十分鐘，看那十分鐘會把你帶到哪裡。',
+    '有時候，把想說的話寫下來，才聽得見自己真正想說的那一句。',
+    '同一扇窗，在不同的時辰，借給我們不同的風景。',
+    '讀到一半闔上書，想想作者還沒開口時，你原本會怎麼回答。',
+    '手邊有一件做了一半的事，就已經有地方可以重新開始。',
+    '如果此刻無法把事情想清楚，也許可以先把它寫成一個具體的問題。',
+    '一天快結束時，問問自己今天有什麼值得再看一眼。',
+    '偶爾把目光從遠處收回來，看看手邊的事情原來是什麼樣子。'
+  ];
+  var timer, lastMinute, lastDay;
+
+  function text(id, value) {
+    var node = document.getElementById(id);
+    if (node.firstChild && node.firstChild.nodeValue === value) return;
+    while (node.firstChild) node.removeChild(node.firstChild);
+    node.appendChild(document.createTextNode(value));
+  }
+
+  function pad(value) { return value < 10 ? '0' + value : String(value); }
+
+  function sizeText() {
+    var width = document.documentElement.clientHeight || window.innerHeight;
+    var height = document.documentElement.clientWidth || window.innerWidth;
+    var frame = document.getElementById('frame');
+    frame.style.left = height + 'px';
+    frame.style.width = width + 'px';
+    frame.style.height = height + 'px';
+    var scale = Math.min(width / 480, height / 360, 1.75);
+    document.getElementById('clock').style.fontSize = Math.floor(Math.min(width * .187, height * .50, 220)) + 'px';
+    document.getElementById('weekday').style.fontSize = Math.floor(36 * scale) + 'px';
+    document.getElementById('date').style.fontSize = Math.floor(20 * scale) + 'px';
+    document.getElementById('thought-title').style.fontSize = Math.floor(15 * scale) + 'px';
+    document.getElementById('thought').style.fontSize = Math.floor(22 * scale) + 'px';
+  }
+
+  function tick() {
+    clearTimeout(timer);
+    var now = Date.now();
+    var date = new Date(now + utcOffset);
+    var dayNumber = Math.floor(date.getTime() / day);
+    var minuteNumber = Math.floor(now / minute);
+    if (minuteNumber !== lastMinute) {
+      lastMinute = minuteNumber;
+      text('clock', pad(date.getUTCHours()) + ':' + pad(date.getUTCMinutes()));
+    }
+    if (lastDay !== dayNumber) {
+      lastDay = dayNumber;
+      text('weekday', '星期' + weekdayNames.charAt(date.getUTCDay()));
+      text('date', date.getUTCFullYear() + ' 年 ' + (date.getUTCMonth() + 1) + ' 月 ' + date.getUTCDate() + ' 日');
+      text('thought', quotes[((dayNumber % quotes.length) + quotes.length) % quotes.length]);
+    }
+    timer = setTimeout(tick, minute - now % minute + 40);
+  }
+
+  window.addEventListener('resize', sizeText, false);
+  window.addEventListener('focus', tick, false);
+  window.addEventListener('pageshow', tick, false);
+  document.addEventListener('visibilitychange', tick, false);
+  document.addEventListener('webkitvisibilitychange', tick, false);
+  sizeText();
+  tick();
+}());
+</script>
+</body>
+</html>
