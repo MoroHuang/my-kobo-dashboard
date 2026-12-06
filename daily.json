@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-06",
+  "art": {
+    "id": 81545,
+    "imageId": "be0d3e50-a600-6f33-ea8f-16a34d892442",
+    "sha256": "89304377876824de91ae46fc2c1c1976d6a9fe845e9cec290fcaca0dd7bdb068",
+    "file": "art/81545-89304377876824de.jpg",
+    "title": "Stacks of Wheat (Sunset, Snow Effect)",
+    "artist": "Claude Monet",
+    "source": "芝加哥藝術博物館",
+    "sourceUrl": "https://www.artic.edu/artworks/81545",
+    "sourceImage": "https://www.artic.edu/iiif/2/be0d3e50-a600-6f33-ea8f-16a34d892442/full/843,/0/default.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "previous": null,
+  "history": [
+    {
+      "id": 81545,
+      "imageId": "be0d3e50-a600-6f33-ea8f-16a34d892442",
+      "sha256": "89304377876824de91ae46fc2c1c1976d6a9fe845e9cec290fcaca0dd7bdb068"
+    }
+  ]
+}

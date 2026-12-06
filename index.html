@@ -1,8 +1,244 @@
 <!doctype html>
 <html lang="zh-Hant">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kobo 連線測試</title>
-<h1>Kobo 連線成功</h1>
-<p>這是 GitHub Pages 靜態測試頁。</p>
+<title>My Kobo Dashboard</title>
+<style>* { box-sizing: border-box; }
+html, body { margin: 0; background: #faf8f2; color: #000; }
+body { font-family: Georgia, "Noto Serif CJK TC", "PMingLiU", serif; }
+#panel { width: 100%; max-width: 520px; margin: 0 auto; padding: 13px 18px 12px; text-align: center; }
+.clock { padding: 2px 0 9px; font-size: 80px; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: lining-nums tabular-nums; }
+.date { border-top: 1px solid #79756d; padding: 9px 0 10px; }
+#weekday { font-size: 32px; line-height: 1.15; font-weight: bold; }
+#date { margin-top: 4px; font-size: 17px; line-height: 1.2; }
+.art { margin: 0; padding: 7px 0 6px; border-top: 1px solid #79756d; }
+.picture { position: relative; height: 225px; margin: 0 auto; background: #e9e6db; }
+.picture.fallback { background: #e9e6db url("great-wave.jpg") no-repeat center; background-size: contain; }
+.picture.has-art { background: #e9e6db; }
+.picture img { position: absolute; top: 50%; left: 50%; display: block; transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%); }
+#credit { margin-top: 5px; height: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 11px/15px sans-serif; }
+#credit a { color: #262923; }
+.thought { border-top: 1px solid #79756d; padding: 9px 3px 0; }
+.thought h1 { margin: 0 0 5px; font-size: 13px; line-height: 1.2; letter-spacing: .15em; }
+.thought p { margin: 0 auto; max-width: 25em; font-size: 18px; line-height: 1.45; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+@media (min-height: 575px) {
+  #panel { padding-top: 19px; }
+  .picture { height: 43vh; max-height: 350px; }
+}
+@media (max-height: 550px) {
+  #panel { padding: 5px 12px 7px; }
+  .clock { font-size: 61px; padding-bottom: 6px; }
+  .date { padding: 6px 0; }
+  #weekday { font-size: 26px; }
+  #date { font-size: 15px; }
+  .picture { height: 150px; height: 41vh; }
+  .thought { padding-top: 6px; }
+  .thought p { font-size: 16px; }
+}
+@media (max-height: 420px) {
+  .picture { height: 131px; height: 34vh; }
+}
+</style>
+</head>
+<body>
+<main id="panel">
+  <section class="clock" aria-label="臺灣時間"><span id="clock">--:--</span></section>
+  <section class="date" aria-label="星期及日期">
+    <div id="weekday"></div>
+    <div id="date"></div>
+  </section>
+  <figure class="art">
+    <div class="picture" id="picture"><span id="art-label" class="sr">神奈川沖浪裏</span></div>
+    <figcaption id="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.png">神奈川沖浪裏 · 葛飾北齋 · 芝加哥藝術博物館 · CC0</a></figcaption>
+  </figure>
+  <section class="thought">
+    <h1>每日一思</h1>
+    <p id="thought">留一點空白，讓心裡的事情慢慢有了次序。</p>
+  </section>
+</main>
+<script>window.koboStartup = {"quotes":["留一點空白，讓心裡的事情慢慢有了次序。","有些書重讀時變了樣，變的也許是坐在書前的人。","走一條熟悉的路，看看今天第一個讓你停下腳步的是什麼。","有些問題值得先帶著走。沿途看見的事，也會改變問題本身。","把書闔上以後，留意哪一句還在心裡。","想知道自己在乎什麼，可以回想昨天有哪一刻，你捨不得讓它太快過去。","替一件喜歡的小事留十分鐘，看那十分鐘會把你帶到哪裡。","有時候，把想說的話寫下來，才聽得見自己真正想說的那一句。","同一扇窗，在不同的時辰，借給我們不同的風景。","讀到一半闔上書，想想作者還沒開口時，你原本會怎麼回答。","手邊有一件做了一半的事，就已經有地方可以重新開始。","如果此刻無法把事情想清楚，也許可以先把它寫成一個具體的問題。","一天快結束時，問問自己今天有什麼值得再看一眼。","偶爾把目光從遠處收回來，看看手邊的事情原來是什麼樣子。"],"daily":{"date":"2026-12-06","art":{"id":81545,"imageId":"be0d3e50-a600-6f33-ea8f-16a34d892442","sha256":"89304377876824de91ae46fc2c1c1976d6a9fe845e9cec290fcaca0dd7bdb068","file":"art/81545-89304377876824de.jpg","title":"Stacks of Wheat (Sunset, Snow Effect)","artist":"Claude Monet","source":"芝加哥藝術博物館","sourceUrl":"https://www.artic.edu/artworks/81545","sourceImage":"https://www.artic.edu/iiif/2/be0d3e50-a600-6f33-ea8f-16a34d892442/full/843,/0/default.jpg","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/"},"previous":null,"history":[{"id":81545,"imageId":"be0d3e50-a600-6f33-ea8f-16a34d892442","sha256":"89304377876824de91ae46fc2c1c1976d6a9fe845e9cec290fcaca0dd7bdb068"}]}};
+/* Keep this script in ES5 for the Kobo browser. */
+(function () {
+  'use strict';
+  var minute = 60000;
+  var day = 1440 * minute;
+  var names = '日一二三四五六';
+  var target = document.getElementById('picture');
+  var credit = document.getElementById('credit');
+  var lastMinute, lastDay, timer, quotes, currentImage, pendingImage;
+  var nextArtCheck = 0;
+  var artRequestPending = false;
+  var nextQuoteCheck = 0;
+  var quoteRequestPending = false;
+  var startup = window.koboStartup;
+  var initialArt = startup;
+
+  function setText(id, value) {
+    var node = document.getElementById(id);
+    if (node.firstChild && node.firstChild.nodeValue === value) return;
+    while (node.firstChild) node.removeChild(node.firstChild);
+    node.appendChild(document.createTextNode(value));
+  }
+
+  function taipei(now) { return new Date(now + 8 * 60 * minute); }
+  function pad(number) { return number < 10 ? '0' + number : String(number); }
+
+  function readJSON(path, complete) {
+    var xhr = new XMLHttpRequest();
+    var timeout;
+    var finished = false;
+    function finish(data) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeout);
+      complete(data);
+    }
+    try {
+      xhr.open('GET', path, true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        var value = null;
+        if (xhr.status === 200 || (location.protocol === 'file:' && xhr.status === 0)) {
+          try { value = JSON.parse(xhr.responseText); } catch (error) {}
+        }
+        finish(value);
+      };
+      timeout = setTimeout(function () { finish(null); xhr.abort(); }, 15000);
+      xhr.send(null);
+    } catch (error) { finish(null); }
+  }
+
+  function showQuote() {
+    if (quotes && quotes.length) setText('thought', quotes[((lastDay % quotes.length) + quotes.length) % quotes.length]);
+  }
+
+  function fallbackArt() {
+    if (!currentImage) target.className = 'picture fallback';
+  }
+
+  function fitImage() {
+    if (!currentImage) return;
+    var image = currentImage;
+    var scale = Math.min(target.clientWidth / image.naturalWidth, target.clientHeight / image.naturalHeight);
+    image.style.width = Math.floor(image.naturalWidth * scale) + 'px';
+    image.style.height = Math.floor(image.naturalHeight * scale) + 'px';
+  }
+
+  function showArt(art, previous, publishedDay) {
+    if (!art || !/^art\/[0-9]+-[a-f0-9]{16}\.jpg$/.test(art.file) || pendingImage ||
+        !/^https:\/\/www\.artic\.edu\/artworks\/[0-9]+$/.test(art.sourceUrl)) {
+      if (!pendingImage) fallbackArt();
+      return;
+    }
+    function deferIfCurrent() {
+      var date = taipei(Date.now());
+      var today = date.getUTCFullYear() + '-' + pad(date.getUTCMonth() + 1) + '-' + pad(date.getUTCDate());
+      if (publishedDay === today) nextArtCheck = (lastDay + 1) * day - 8 * 60 * minute;
+    }
+    if (currentImage && currentImage.getAttribute('src') === art.file) {
+      deferIfCurrent();
+      return;
+    }
+    var image = new Image();
+    pendingImage = image;
+    function recover() {
+      if (pendingImage !== image) return;
+      pendingImage = null;
+      if (!currentImage) showArt(previous);
+    }
+    var timeout = setTimeout(recover, 20000);
+    image.alt = art.title;
+    image.onload = function () {
+      if (pendingImage !== image) return;
+      clearTimeout(timeout);
+      if (!image.naturalWidth || !image.naturalHeight) { recover(); return; }
+      pendingImage = null;
+      if (currentImage) target.removeChild(currentImage);
+      target.appendChild(image);
+      currentImage = image;
+      target.className = 'picture has-art';
+      document.getElementById('art-label').style.display = 'none';
+      fitImage();
+      var link = document.createElement('a');
+      link.href = art.sourceUrl;
+      link.appendChild(document.createTextNode(art.artist + ' · ' + art.source + ' · ' + art.license + ' · ' + art.title));
+      credit.title = link.firstChild.nodeValue;
+      while (credit.firstChild) credit.removeChild(credit.firstChild);
+      credit.appendChild(link);
+      deferIfCurrent();
+    };
+    image.onerror = function () {
+      clearTimeout(timeout);
+      recover();
+    };
+    image.src = art.file;
+  }
+
+  function checkArt(now) {
+    if (artRequestPending || now < nextArtCheck) return;
+    if (initialArt) {
+      var cached = initialArt.daily;
+      initialArt = null;
+      nextArtCheck = now + 15 * minute;
+      if (cached) showArt(cached.art, cached.previous, cached.date);
+      else fallbackArt();
+      return;
+    }
+    artRequestPending = true;
+    readJSON('daily.json?t=' + Math.floor(now / (15 * minute)), function (art) {
+      artRequestPending = false;
+      nextArtCheck = Date.now() + 15 * minute;
+      if (art) showArt(art.art, art.previous, art.date);
+      else fallbackArt();
+    });
+  }
+
+  function checkQuotes(now) {
+    if (quotes || quoteRequestPending || now < nextQuoteCheck) return;
+    quoteRequestPending = true;
+    readJSON('quotes.json', function (data) {
+      quoteRequestPending = false;
+      nextQuoteCheck = Date.now() + 15 * minute;
+      if (Object.prototype.toString.call(data) !== '[object Array]') return;
+      var available = data.filter(function (entry) { return typeof entry === 'string' && entry.length; });
+      if (available.length) quotes = available;
+      showQuote();
+    });
+  }
+
+  function tick() {
+    clearTimeout(timer);
+    var now = Date.now();
+    var date = taipei(now);
+    var dayNumber = Math.floor(date.getTime() / day);
+    var minuteNumber = Math.floor(now / minute);
+    if (minuteNumber !== lastMinute) {
+      lastMinute = minuteNumber;
+      setText('clock', pad(date.getUTCHours()) + ':' + pad(date.getUTCMinutes()));
+    }
+    if (lastDay !== dayNumber) {
+      lastDay = dayNumber;
+      setText('weekday', '星期' + names.charAt(date.getUTCDay()));
+      setText('date', date.getUTCFullYear() + ' 年 ' + (date.getUTCMonth() + 1) + ' 月 ' + date.getUTCDate() + ' 日');
+      showQuote();
+      nextArtCheck = 0;
+    }
+    checkArt(now);
+    checkQuotes(now);
+    timer = setTimeout(tick, minute - now % minute + 40);
+  }
+
+  window.addEventListener('focus', tick, false);
+  window.addEventListener('pageshow', tick, false);
+  window.addEventListener('online', function () { nextArtCheck = nextQuoteCheck = 0; tick(); }, false);
+  window.addEventListener('resize', fitImage, false);
+  document.addEventListener('visibilitychange', tick, false);
+  document.addEventListener('webkitvisibilitychange', tick, false);
+  if (startup && startup.quotes && startup.quotes.length) quotes = startup.quotes;
+  tick();
+}());
+</script>
+</body>
 </html>
