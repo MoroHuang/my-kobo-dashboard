@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Kobo Dashboard V0.2</title>
+<title>My Kobo Dashboard V0.3</title>
 <link rel="icon" href="data:,">
 <style>
 * { box-sizing: border-box; }
@@ -21,25 +21,27 @@ body { font-family: Arial, "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
 section { display: table-row; }
 .cell { display: table-cell; vertical-align: middle; padding: 6px 2px; }
 .calendar .cell, .thought .cell { border-top: 1px solid #000; }
-.clock { height: 46%; }
+.clock { height: 39%; }
+.clock .cell { padding-left: 0; padding-right: 0; }
 .calendar { height: 24%; }
-.thought { height: 30%; }
+.thought { height: 37%; }
 #clock {
+  margin: 0 -4%;
   font-size: 104px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -.055em;
+  letter-spacing: .012em;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-#weekday { font-size: 34px; font-weight: 700; line-height: 1.15; }
-#date { margin-top: 6px; font-size: 19px; line-height: 1.25; }
-.thought h1 { margin: 0 0 7px; font-size: 14px; line-height: 1.25; letter-spacing: .12em; }
+#weekday { font-size: 44px; font-weight: 700; line-height: 1.15; }
+#date { margin-top: 6px; font-size: 24px; line-height: 1.25; }
+.thought h1 { margin: 0 0 7px; font-size: 17px; line-height: 1.25; letter-spacing: .12em; }
 #thought {
   max-width: 21em;
   margin: 0 auto;
-  font-size: 21px;
-  line-height: 1.45;
+  font-size: 27px;
+  line-height: 1.52;
   overflow-wrap: break-word;
 }
 </style>
@@ -98,10 +100,10 @@ section { display: table-row; }
     var height = document.documentElement.clientHeight || window.innerHeight;
     var scale = Math.min(width / 330, height / 430, 1.6);
     document.getElementById('clock').style.fontSize = Math.floor(Math.min(width * .40, height * .37, 234)) + 'px';
-    document.getElementById('weekday').style.fontSize = Math.floor(39 * scale) + 'px';
-    document.getElementById('date').style.fontSize = Math.floor(22 * scale) + 'px';
-    document.getElementById('thought-title').style.fontSize = Math.floor(15 * scale) + 'px';
-    document.getElementById('thought').style.fontSize = Math.floor(23 * scale) + 'px';
+    document.getElementById('weekday').style.fontSize = Math.floor(50.7 * scale) + 'px';
+    document.getElementById('date').style.fontSize = Math.floor(27.5 * scale) + 'px';
+    document.getElementById('thought-title').style.fontSize = Math.floor(18 * scale) + 'px';
+    document.getElementById('thought').style.fontSize = Math.floor(Math.min(29.9 * scale, height * .070)) + 'px';
   }
 
   function tick() {
